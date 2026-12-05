@@ -302,8 +302,6 @@
   }
   function search(rawValue) {
     const term = normalize(rawValue);
-
-    // Validación: no vacío ni solo espacios
     if (term === '') {
       showAlert('Escribe el nombre de un producto antes de buscar.');
       input.focus();
@@ -337,8 +335,6 @@
   nextBtn.addEventListener('click', () => {
     loadPage(currentTerm, currentSkip + PAGE_SIZE);
   });
-
-  /* ---------- Inicio ---------- */
   renderTerms();
   input.focus();
 })();
