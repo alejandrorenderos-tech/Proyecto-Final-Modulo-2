@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de productos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel" aria-labelledby="titulo">
+      <h1 id="titulo" class="panel__title">Buscador de productos</h1>
+
+      <form id="search-form" class="search" novalidate>
+        <div class="field">
+          <label for="search-input" class="field__label">Buscar producto</label>
+          <input
+            id="search-input"
+            class="field__input"
+            type="text"
+            name="q"
+            placeholder="Ej: phone, laptop, watch…"
+            autocomplete="off"
+            maxlength="60"
+          >
+        </div>
+        <button id="search-btn" class="btn" type="submit" aria-label="Buscar">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+          <span class="btn__text">Buscar</span>
+        </button>
+      </form>
+
+      <div id="alert" class="alert" role="alert" hidden></div>
+
+      <div class="recent">
+        <h2 class="recent__title">Búsquedas recientes</h2>
+        <ul id="terms" class="chips" aria-label="Historial de búsquedas">
+          <li class="chips__empty">Aún no hay búsquedas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="results" aria-live="polite">
+      <div id="status" class="status" hidden></div>
+      <p id="summary" class="summary" hidden></p>
+      <div id="grid" class="grid"></div>
+
+      <nav id="pager" class="pager" aria-label="Paginación" hidden>
+        <button id="prev-btn" class="pager__btn" type="button">← Anterior</button>
+        <span id="page-info" class="pager__info"></span>
+        <button id="next-btn" class="pager__btn" type="button">Siguiente →</button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
