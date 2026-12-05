@@ -411,3 +411,9 @@ body {
 @media (max-width: 340px) {
   .grid { grid-template-columns: 1fr; }
 }
+
+/* Evita desbordamientos con búsquedas largas en pantallas pequeñas. */
+.chips li { min-width: 0; max-width: 100%; }
+.chip { max-width: 100%; overflow-wrap: anywhere; }
+.card { min-width: 0; }
+.card__title, .card__meta, .status, .summary { overflow-wrap: anywhere; }

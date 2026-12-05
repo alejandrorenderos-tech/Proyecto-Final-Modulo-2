@@ -3,6 +3,7 @@
   'use strict';
   const API_URL = 'https://dummyjson.com/products/search';
   const PAGE_SIZE = 10;  
+  const FALLBACK_IMG = new URL('assets/producto-sin-imagen.svg', document.baseURI).href;
   const MAX_TERMS = 5;  
   const terms = [];      
   const cache = Object.create(null);
@@ -33,7 +34,7 @@
       category: raw.category,
       price: raw.price,
       stock: raw.stock,
-      image: isHttpUrl(firstImage)
+      image: isHttpUrl(firstImage) ? firstImage : FALLBACK_IMG
     };
   }
 
@@ -115,6 +116,7 @@
       chip.className = 'chip' + (term === currentTerm ? ' is-active' : '');
       chip.textContent = term;               // textContent → sin XSS
       chip.dataset.term = term;
+      chip.setAttribute('aria-pressed', String(term === currentTerm));
       chip.title = `Buscar "${term}"`;
       li.append(chip);
       termsList.append(li);
@@ -131,10 +133,6 @@
     cache[term].total = total;
     cache[term].pages[skip] = results;
   }
-
-  /* ============================================================
-     Petición a la API
-     ============================================================ */
 
   async function fetchProducts(term, skip) {
     const params = new URLSearchParams({
@@ -160,10 +158,6 @@
       total: Number.isFinite(data.total) ? data.total : data.products.length
     };
   }
-
-  /* ============================================================
-     Render de resultados
-     ============================================================ */
 
   function createCard(product, index) {
     const card = document.createElement('article');
@@ -214,7 +208,7 @@
     if (total === 0 || results.length === 0) {
       summary.hidden = true;
       pager.hidden = true;
-      showStatus(`No se encontraron productos para “${term}”. Prueba con otro término.`, 'empty');
+      showStatus(`No se encontraron productos para “${term}”. Prueba con otro término.${fromCache ? ' (desde memoria)' : ''}`, 'empty');
       return;
     }
 
@@ -253,8 +247,8 @@
     const token = ++requestToken;
     currentTerm = term;
     currentSkip = skip;
+    renderTerms();
 
-    // 1) ¿Está en memoria? → render sin fetch
     const cached = getCachedPage(term, skip);
     if (cached) {
       setLoading(false); // por si había una petición anterior en curso
@@ -263,7 +257,7 @@
       return;
     }
 
-    // 2) Petición a la API
+    // Petición a la API
     grid.replaceChildren();
     summary.hidden = true;
     pager.hidden = true;
@@ -275,7 +269,6 @@
 
       if (token !== requestToken) return; // llegó otra búsqueda más reciente
 
-      addTerm(term);
       storeInCache(term, skip, results, total);
       renderResults(term, skip, results, total, false);
       renderTerms();
@@ -310,6 +303,7 @@
 
     clearAlert();
     input.value = term;
+    addTerm(term);
     loadPage(term, 0);
   }
 
