@@ -27,9 +27,5 @@ buscador-productos-js/
 ├── css/styles.css
 └── js/app.js
 ```
-
-## Publicar en GitHub Pages
-
-1. Crea un repositorio **público** y sube estos archivos a la raíz.
-2. En *Settings → Pages*, elige *Deploy from a branch*, rama `main`, carpeta `/ (root)`.
-3. Tu sitio quedará en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
+## Mi sitio 
+`https://alejandrorenderos-tech.github.io/Proyecto-Final-Modulo-2/`
